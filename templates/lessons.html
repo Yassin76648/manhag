@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}{{ subject.name }} - الدروس{% endblock %}
+
+{% block content %}
+<section class="page-header subject-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'subjects' %}">المواد الدراسية</a>
+            <span class="separator">›</span>
+            <span>{{ subject.name }}</span>
+        </div>
+        
+        <h1>{{ subject.name }}</h1>
+        <p class="subject-description">{{ subject.description }}</p>
+        
+        <div class="subject-progress">
+            <div class="progress-info">
+                <span>إجمالي التقدم</span>
+                <span class="progress-percentage">{{ progress }}%</span>
+            </div>
+            <div class="progress-bar progress-bar-large">
+                <div class="progress-fill" style="width: {{ subject.progress_percentage }}%"></div>
+            </div>
+            <p class="progress-text">{{ subject.completed_lessons }} من {{ subject.total_lessons }} درس مكتمل</p>
+        </div>
+    </div>
+</section>
+
+<!-- Subject Book Card -->
+{% if subject.book %}
+<div class="subject-book-card">
+    <div>
+        <div class="book-info">
+            <div class="book-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+            </div>
+            <div class="book-details">
+                <h3 class="book-title">{{ subject.name }}</h3>
+                <p class="book-meta">الكتاب الأساسي للمادة (PDF)</p>
+            </div>
+        </div>
+        <div class="book-actions">
+            <a href="{{ subject.book.url }}" class="book-action" title="فتح الكتاب" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+            </a>
+            <a href="{{ subject.book.url }}" class="book-action" title="تحميل الكتاب" download>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<section class="lessons-section">
+    <div class="container">
+        <h2 class="section-title">الدروس</h2>
+        
+        <div class="lessons-list">
+            {% for lesson in lessons %}
+            <div class="lesson-card {% if lesson.is_completed %}completed{% endif %}">
+                <div class="lesson-number">
+                    {% if lesson.is_completed %}
+                        <span class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </span>
+                    {% else %}
+                        <span class="number">{{ forloop.counter }}</span>
+                    {% endif %}
+                </div>
+                
+                <div class="lesson-content">
+                    <h3 class="lesson-title">{{ lesson.title }}</h3>
+                    <p class="lesson-description">{{ lesson.description }}</p>
+                    
+                    <div class="lesson-meta">
+                        {% if lesson.book %}
+                        <span class="meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                            كتاب
+                        </span>
+                        {% endif %}
+                        {% if lesson.video_count %}
+                        <span class="meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="23 7 16 12 23 17 23 7"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                            {{ lesson.video_count }} فيديو
+                        </span>
+                        {% endif %}
+                        {% if lesson.pdf_count %}
+                        <span class="meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            {{ lesson.pdf_count }} ملف
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="lesson-actions">
+                    <a href="{% url 'lesson_detail' lesson.id %}" class="btn {% if lesson.is_completed %}btn-outline{% else %}btn-primary{% endif %}">
+                        {% if lesson.is_completed %}
+                            مراجعة
+                        {% else %}
+                            ابدأ الدرس
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <p>لا توجد دروس متاحة لهذه المادة</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

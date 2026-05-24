@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}منهاج - منصة التعلم{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="nav-brand">
+                <a href="{% url 'home' %}" class="logo">منهاج</a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="{% url 'home' %}" class="nav-link">الرئيسية</a>
+                <a href="{% url 'subjects' %}" class="nav-link">المواد الدراسية</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}" class="nav-link">ملفي الشخصي</a>
+                    <form method="post" action="{% url 'logout' %}" class="nav-logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link btn-outline nav-logout-btn">تسجيل الخروج</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link btn-primary">تسجيل الدخول</a>
+                {% endif %}
+
+            </div>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>منهاج</h3>
+                    <p>منصة تعليمية للطلاب في السودان</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">الرئيسية</a></li>
+                        <li><a href="{% url 'subjects' %}">المواد الدراسية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>الحساب</h4>
+                    <ul class="footer-links">
+                        {% if user.is_authenticated %}
+                        <li><a href="{% url 'profile' %}">الملف الشخصي</a></li>
+                        {% else %}
+                        <li><a href="{% url 'login' %}">تسجيل الدخول</a></li>
+                        <li><a href="{% url 'register' %}">إنشاء حساب</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 منهاج. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson.title }} - منهاج{% endblock %}
+
+{% block content %}
+<section class="page-header lesson-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'subjects' %}">المواد الدراسية</a>
+            <span class="separator">›</span>
+            <a href="{% url 'lessons' subject.id %}">{{ subject.name }}</a>
+            <span class="separator">›</span>
+            <span>{{ lesson.title }}</span>
+        </div>
+        
+        <div class="lesson-header-content">
+            <div class="lesson-header-main">
+                <h1>{{ lesson.title }}</h1>
+                {% if lesson.description %}
+                <p class="lesson-description-full">{{ lesson.description }}</p>
+                {% endif %}
+            </div>
+            
+            <div class="lesson-status">
+                {% if lesson.is_completed %}
+                    <span class="status-badge status-completed">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        مكتمل
+                    </span>
+                {% else %}
+                    <span class="status-badge status-pending">قيد الدراسة</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lesson-content-section">
+    <div class="container">
+        <div class="lesson-layout">
+            <!-- Main Content -->
+            <div class="lesson-main">
+                <!-- Learning Goals -->
+                {% if lesson.learning_goals %}
+                <div class="content-card">
+                    <h2 class="card-title">أهداف التعلم</h2>
+                    <div class="learning-goals">
+                        {{ lesson.learning_goals|safe }}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Book Resource -->
+                {% if lesson.book %}
+                <div class="content-card resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon book-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>كتاب المقرر</h3>
+                            <p class="resource-subtitle">المرجع الأساسي للدرس</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <p class="book-info"><a href="{{ lesson.book.url }}" target="_blank" rel="noopener">فتح ملف الكتاب</a></p>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- YouTube Videos -->
+                {% if youtube_links %}
+                <div class="content-card resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon video-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="23 7 16 12 23 17 23 7"/>
+                                <rect x="1"  y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>الفيديوهات التعليمية</h3>
+                            <p class="resource-subtitle">شروحات مرئية للدرس</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <div class="video-list">
+                            {% for video in youtube_links %}
+                            <div class="video-item">
+                                <a href="{{ video.link }}" target="_blank" class="video-link">
+                                    <div class="video-thumbnail">
+                                        <span class="play-icon"></span>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>{{ video.title }}</h4>
+                                        {% if video.content %}
+                                        <p>{{ video.content }}</p>
+                                        {% endif %}
+                                    </div>
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- PDF Resources -->
+                {% if pdf_files %}
+                <div class="content-card resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon pdf-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>الملخصات والملفات</h3>
+                            <p class="resource-subtitle">ملفات PDF للمراجعة</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <div class="file-list">
+                            {% for pdf in pdf_files %}
+                            <a href="{{ pdf.file_url }}" class="file-item" target="_blank">
+                                <span class="file-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                    </svg>
+                                </span>
+                                <span class="file-name">{{ pdf.title }}</span>
+                                <span class="file-action">تحميل</span>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Notes -->
+                {% if notes %}
+                <div class="content-card resource-card">
+                    <div class="resource-header">
+                        <div class="resource-icon notes-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>ملاحظات</h3>
+                            <p class="resource-subtitle">نقاط مهمة للتذكر</p>
+                        </div>
+                    </div>
+                    <div class="resource-body">
+                        <div class="notes-content">
+                            {% for note in notes %}
+                            <h3>{{ note.title }}</h3>
+                            <p>{{ note.content }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="lesson-sidebar">
+                <div class="sidebar-card">
+                    <h3>إدارة التقدم</h3>
+                    
+                    <form method="post" action="{% url 'lesson_detail' lesson.id %}" id="completionForm">
+                        {% csrf_token %}
+                        <button 
+                            type="submit" 
+                            class="btn btn-block {% if lesson.is_completed %}btn-outline{% else %}btn-success{% endif %}"
+                            id="markDoneBtn"
+                        >
+                            {% if lesson.is_completed %}
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                إلغاء الإكمال
+                            {% else %}
+                                وضع علامة كمكتمل
+                            {% endif %}
+                        </button>
+                    </form>
+                    
+                    <div class="lesson-navigation">
+                        {% if previous_lesson %}
+                        <a href="{% url 'lesson_detail' previous_lesson.id %}" class="nav-btn nav-prev">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"/>
+                            </svg>
+                            <div>
+                                <small>الدرس السابق</small>
+                                <span>{{ previous_lesson.title }}</span>
+                            </div>
+                        </a>
+                        {% endif %}
+                        
+                        {% if next_lesson %}
+                        <a href="{% url 'lesson_detail' next_lesson.id %}" class="nav-btn nav-next">
+                            <div>
+                                <small>الدرس التالي</small>
+                                <span>{{ next_lesson.title }}</span>
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="sidebar-card subject-info">
+                    <a href="{% url 'lessons' subject.id %}" class="btn btn-outline btn-block">عرض جميع الدروس</a>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Handle mark as done with visual feedback
+    document.getElementById('completionForm').addEventListener('submit', function(e) {
+        const btn = document.getElementById('markDoneBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> جاري الحفظ...';
+    });
+</script>
+{% endblock %}

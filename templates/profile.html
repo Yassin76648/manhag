@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}ملفي الشخصي - منهاج{% endblock %}
+
+{% block content %}
+<section class="page-header profile-header">
+    <div class="container">
+        <div class="profile-header-content">
+            <div class="profile-avatar">
+                <div class="avatar-circle">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="profile-info">
+                <h1>{{ user.username }}</h1>
+                <p class="profile-role">
+                    طالب
+                    {% if profile.academic_year %} — {{ profile.academic_year }}{% endif %}
+                    {% if profile.stream %} — {{ profile.get_stream_display }}{% endif %}
+                </p>
+                <div class="profile-meta">
+                    <span class="meta-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        انضم في {{ user.date_joined|date:"F Y" }}
+                    </span>
+                    <span class="meta-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        {{ profile_stats.completed_lessons_count }} درس مكتمل
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="profile-dashboard">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-primary">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-value">{{ profile_stats.total_subjects }}</h3>
+                    <p class="stat-label">مواد دراسية</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-success">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-value">{{ profile_stats.completed_lessons_count }}</h3>
+                    <p class="stat-label">دروس مكتملة</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-warning">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-value">{{ profile_stats.remaining_lessons_count }}</h3>
+                    <p class="stat-label">دروس متبقية</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-info">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-value">{{ profile_stats.overall_progress }}%</h3>
+                    <p class="stat-label">التقدم الإجمالي</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-content-grid">
+            <div class="profile-main">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>التقدم في المواد</h2>
+                        <p class="card-subtitle">تتبع تقدمك في كل مادة</p>
+                    </div>
+
+                    <div class="subjects-progress-list">
+                        {% for subject in subjects_progress %}
+                        <div class="subject-progress-item">
+                            <div class="subject-progress-header">
+                                <div class="subject-icon-wrapper">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="subject-progress-info">
+                                    <h4>{{ subject.name }}</h4>
+                                    <p>{{ subject.completed_count }} من {{ subject.total_count }} درس</p>
+                                </div>
+                                <div class="subject-progress-percentage">
+                                    <span>{{ subject.progress_percentage }}%</span>
+                                </div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: {{ subject.progress_percentage }}%"></div>
+                            </div>
+                            <div class="subject-progress-actions">
+                                <a href="{% url 'lessons' subject.id %}" class="link-button">
+                                    متابعة الدراسة
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="9 18 15 12 9 6"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="empty-state-small">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                            <p>لا توجد مواد دراسية</p>
+                            <a href="{% url 'subjects' %}" class="btn btn-primary">تصفح المواد</a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>النشاط الأخير</h2>
+                        <p class="card-subtitle">الدروس المكتملة مؤخراً</p>
+                    </div>
+
+                    <div class="activity-list">
+                        {% for activity in recent_activities %}
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <h4>{{ activity.lesson_title }}</h4>
+                                <p>{{ activity.subject_name }} • {{ activity.completed_at|timesince }}</p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="empty-state-small">
+                            <p>لم تكمل أي دروس بعد</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-sidebar">
+                <div class="sidebar-card">
+                    <div class="card-header">
+                        <h3>معلومات الحساب</h3>
+                    </div>
+
+                    <div class="account-info-list">
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                اسم المستخدم
+                            </div>
+                            <div class="info-value">{{ user.username }}</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                البريد الإلكتروني
+                            </div>
+                            <div class="info-value">{{ user.email|default:"غير محدد" }}</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                                السنة الدراسية
+                            </div>
+                            <div class="info-value">{{ profile.academic_year|default:"غير محدد" }}</div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-label">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <polyline points="17 11 19 13 23 9"/>
+                                </svg>
+                                المسار
+                            </div>
+                            <div class="info-value">{% if profile.stream %}{{ profile.get_stream_display }}{% else %}غير محدد{% endif %}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <div class="card-header">
+                        <h3>روابط سريعة</h3>
+                    </div>
+
+                    <div class="quick-links">
+                        <a href="{% url 'subjects' %}" class="quick-link-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                            <span>المواد الدراسية</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </a>
+
+                        <a href="{% url 'password_reset' %}" class="quick-link-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <span>استعادة كلمة المرور</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card achievement-card">
+                    <div class="achievement-content">
+                        <div class="achievement-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="8" r="7"/>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                            </svg>
+                        </div>
+                        <h4>استمر في التقدم!</h4>
+                        <p>لقد أكملت {{ profile_stats.completed_lessons_count }} درساً حتى الآن</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

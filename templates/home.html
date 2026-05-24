@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}منهاج - ابدأ رحلتك التعليمية{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">منصة منهاج</h1>
+            <p class="hero-subtitle">منصة تعليمية شاملة لطلاب المرحلة الثانوية في السودان</p>
+            <p class="hero-description">
+                تعلم بطريقة منظمة وواضحة. اعرف بالضبط ماذا تدرس، بأي ترتيب، ومن أي مصادر.
+                تابع تقدمك وحقق أهدافك الدراسية.
+            </p>
+            <div class="hero-buttons">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'subjects' %}" class="btn btn-primary btn-large">ابدأ الدراسة</a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-large">ابدأ الآن</a>
+                    <a href="#features" class="btn btn-outline btn-large">اعرف المزيد</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features">
+    <div class="container">
+        <h2 class="section-title">كيف تساعدك منهاج؟</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                </div>
+                <h3>منهج واضح ومنظم</h3>
+                <p>كل مادة مقسمة إلى دروس مرتبة بالترتيب الصحيح للدراسة</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <h3>مصادر متنوعة</h3>
+                <p>فيديوهات تعليمية، ملخصات PDF، وملاحظات نصية لكل درس</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <h3>تتبع التقدم</h3>
+                <p>تابع تقدمك في كل مادة واعرف ما أنجزته وما تبقى</p>
+            </div>
+            
+            {% comment %} <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <h3>ادرس بوتيرتك</h3>
+                <p>تعلم في أي وقت ومن أي مكان بالسرعة التي تناسبك</p>
+            </div> {% endcomment %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>جاهز للبدء؟</h2>
+            <p>انضم الآن وابدأ رحلتك التعليمية بطريقة منظمة وفعالة</p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="btn btn-primary btn-large">ابدأ الدراسة مجاناً</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
